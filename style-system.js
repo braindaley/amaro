@@ -39,7 +39,7 @@ function classifyHome(x){
  const st=recipeStyles[x.id],p=homeProfiles[x.id];
  return {style:st,group:guideEntry(st)[1],family:guideFamily(st),flavor:p.target,bitter:p.bitter,sweet:p.sweet,abv:x.abv,basis:'Proposed home recipe; sensory targets, not tasting results'};
 }
-function styleLink(style,label){return '<a class="style-link" href="#styles" data-select-style="'+safeHTML(style)+'">'+safeHTML(label||style)+'</a>'}
+function styleLink(style,label){return '<a class="style-link" href="#styles" data-select-style="'+safeHTML(style)+'">'+safeHTML(label||vermouthDisplayLabels[style]||style)+'</a>'}
 function profileHTML(p,{ compact=false,link=true }={}){
  const h=safeHTML;
  const record=p.recordID?historicalCatalog.find(r=>r.id===p.recordID):null;
@@ -57,7 +57,7 @@ function renderStyleDirectory(){
  const families=[...new Set(guide.map(([s])=>guideFamily(s)))];
  el.innerHTML=families.map(fam=>'<div class="taxonomy-family"><h3>'+h(fam)+'</h3>'+[...new Set(guide.filter(([s])=>guideFamily(s)===fam).map(g=>g[1]))].map(group=>'<div class="taxonomy-group"><h4>'+h(group)+'</h4><div class="style-buttons">'+guide.filter(([s,g])=>g===group&&guideFamily(s)===fam).map(([s])=>{const own=r.filter(x=>recipeStyles[x.id]===s).length, hist=historicalCatalog.filter(x=>styleFor(x)===s).length;return '<button type="button" data-select-style="'+h(s)+'" aria-pressed="false"><strong>'+h(s)+'</strong><small>'+own+' original · '+hist+' historical</small></button>'}).join('')+'</div></div>').join('')+'</div>').join('');
 }
-function setSelectOptions(id,values){const e=document.getElementById(id);for(const v of values){const o=document.createElement('option');o.value=v.toLowerCase();o.textContent=v;e.append(o)}}
+function setSelectOptions(id,values){const e=document.getElementById(id);for(const v of values){const o=document.createElement('option');o.value=v.toLowerCase();o.textContent=id==='catalogStyle'?(vermouthDisplayLabels[v]||v):v;e.append(o)}}
 function addTaxonomyFilters(){
 
  refreshStyleFilters();

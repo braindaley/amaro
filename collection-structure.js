@@ -25,6 +25,7 @@ function catalogScopeMatches(rec,scope){return !scope||(scope==='finished'&&isFi
 function prepPurpose(rec){
  if(recordKind(rec)==='Supporting method')return 'Production methods';
  if(styleFor(rec)==='Syrup')return 'Shared sweetening preparations';
+ if(styleFor(rec)==='Aromatized wine')return 'Aromatized wine components';
  if(rec.id==='sala-103-10'||rec.id==='s10'||/[vw]ermouth/i.test(rec.title))return 'Vermouth components';
  if(/^(elixir|elisir)/i.test(rec.title))return 'Elixir components';
  if(/^(gocce|bitter)/i.test(rec.title))return 'Bitters components';
@@ -62,9 +63,9 @@ function referenceList(links,other){
 }
 function componentLinksHTML(rec){
  const h=safeHTML,kind=recordKind(rec),links=componentLinks.filter(x=>x.parent===rec.id),used=componentLinks.filter(x=>x.stock===rec.id);
- if(isSupporting(rec))return '<div class="reader-detail"><h3>Role in finished recipes</h3><p>'+h(prepPurpose(rec))+' · supporting reference, not a finished beverage.</p>'+(used.length?referenceList(used,'parent'):'<p>No individual finished recipe has been linked to this stock or method yet. Its intended application is shown above; no use or dose is inferred.</p>')+'</div>';
+ if(isSupporting(rec))return '<div class="reader-detail"><h3>Role in finished recipes</h3><p>'+h(prepPurpose(rec))+' · supporting reference, not a finished beverage.</p>'+(used.length?referenceList(used,'parent'):'')+'</div>';
  if(!isFinishedFormula(rec))return '';
- return '<div class="reader-detail"><h3>Components and preparations</h3>'+(kind==='Finished formula + extract'?'<p>This record includes its own stock formulation and finishing instructions. Both stages belong to the same recipe.</p>':'')+(links.length?referenceList(links,'stock'):'<p>No separately cataloged stock has been verified for this formula. Any extraction or syrup steps printed with it remain part of this recipe.</p>')+'<p><a href="#preparation-index" id="readerPrepIndex">Browse the supporting materials library</a></p></div>';
+ return links.length?'<div class="reader-detail"><h2>Related preparations</h2>'+referenceList(links,'stock')+'</div>':'';
 }
 function activeCatalogStyles(scope){
  const records=historicalCatalog.filter(r=>catalogScopeMatches(r,scope));

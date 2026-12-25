@@ -1630,7 +1630,7 @@ const classificationAudit={
 const styleGapNotes={
   "Cola": "Averna has been produced since 1868, but its formula is proprietary. Its producer describes orange, licorice, Mediterranean herbs and roots. The catalog has related citrus, caramel, licorice and sweet-spice formulas; none is verified as Averna or an exact Cola formula. Review these partial analogues.",
   "Génépy": "Named Alpine recipes contain génépy among other herbs. No single génépy-led finished formula has been established in these sources.",
-  "Carciofo": "Artichoke-led recipes are documented in the contemporary collection. No artichoke-led historical formula has been verified in the cataloged book records; this is a historical-source gap.",
+  "Carciofo": "Our original Carciofo recipe is indexed here. No artichoke-led historical formula has been verified in the cataloged book records; this remains a historical-source gap.",
   "Tartufo": "No truffle-led amaro formula verified in these books.",
   "Cacao and spice": "No verified cacao-led vermouth. Castoldi’s cacao and cinchona wine is a useful partial analogue in a separate wine category.",
   "Sweet red": "Classic sweet red is a finished-color and sweetness style. A white wine base alone does not establish whether a historical formula is Rosso; do not force that label.",

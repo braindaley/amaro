@@ -124,15 +124,15 @@ for(const x of stockEntries)for(const y of historicalCatalog.filter(r=>isFinishe
 // display the missing dependency, rather than inventing a formula or using the wrong substance.
 const pendingComponents={
  'c630-finish-erbe-stomac':'Exact stomachic herbal extract not identified. The chapter has similarly named aromatic herb stocks and compound essences; these are not assumed interchangeable.',
- 'c630-finish-assenzio':'The named Swiss absinthe extract has not been identified as a standalone stock in the current catalog; the two finished absinthe formulas are distinct.',
+ 'c630-finish-assenzio':'The named Swiss absinthe extract has no identified standalone recipe here; the two finished absinthe formulas are distinct.',
  'c632-180':'Fine bitter essence is named; an exact variant is not established.',
- 'c632-181':'Vanilla extract and cognac extract (p. 318) are named; exact Castoldi stock recipes are not yet cataloged.',
- 'c634-188':'Rum, blessed thistle, gentian, galangal, angelica and ginger stocks are named; exact tincture formulas are not yet indexed.',
- 'c634-190':'Hunting liqueur extract is named; exact stock recipe is not indexed.',
+ 'c632-181':'Vanilla extract and cognac extract (p. 318) are named; exact stock recipes are not specified here.',
+ 'c634-188':'Rum, blessed thistle, gentian, galangal, angelica and ginger stocks are named; exact tincture formulas are not specified here.',
+ 'c634-190':'Hunting liqueur extract is named; exact stock recipe is not specified here.',
  'c634-191':'Green stomachic amaro and Bishop liqueur stocks are named; exact formulas are not established.',
  'c635-192':'The Spanish bitter essence variant is unspecified; four printed variants are linked as alternatives.',
- 'c635-194':'Ginger extract and capsicum tincture are named; the exact stock recipes are not indexed.',
- 'c635-196':'Orange, ginger and wormwood extracts are named; exact source stock recipes are not indexed.',
+ 'c635-194':'Ginger extract and capsicum tincture are named; the exact stock recipes are not specified here.',
+ 'c635-196':'Orange, ginger and wormwood extracts are named; exact stock recipes are not specified here.',
  'c636-198':'Gentian tincture and bitter stomachic tincture are named; no exact stock formulas established.',
  'c638-204':'Vanilla extract is named; exact Castoldi stock formula not established.',
  'cast-ess-amburgo':'Spanish bitter essence variants are linked; the exact French curaçao essence remains unresolved.',
@@ -156,19 +156,11 @@ function componentCoverage(rec){
  return {label:'No verified finished use',note:'Reviewed the indexed stock and finishes. No exact matching formula or compound dependency has been established; retain as a standalone reference, without guessing a dose.'};
 }
 componentLinksHTML=function(rec){
- const h=safeHTML,kind=recordKind(rec),links=componentLinks.filter(x=>x.parent===rec.id),used=componentLinks.filter(x=>x.stock===rec.id);
- const pending=pendingComponents[rec.id]?'<p class="note-status"><strong>Unresolved component:</strong> '+h(pendingComponents[rec.id])+'</p>':'';
- if(isSupporting(rec)){
-  const status=componentCoverage(rec);
-  const finishedUses=used.filter(x=>isFinishedFormula(historicalCatalog.find(r=>r.id===x.parent))),stockUses=used.filter(x=>isSupporting(historicalCatalog.find(r=>r.id===x.parent)));
-  return '<div class="reader-detail"><h3>Component and method audit</h3><p>'+h(prepPurpose(rec))+' · supporting reference, not a finished beverage.</p><p><strong>'+h(status.label)+'</strong> '+h(status.note)+'</p>'+
-   (finishedUses.length?'<h4>Finished recipe references</h4>'+referenceList(finishedUses,'parent'):'')+
-   (stockUses.length?'<h4>Referenced by other stocks or methods</h4>'+referenceList(stockUses,'parent'):'')+
-   (links.length?'<h4>Components or methods referenced by this stock</h4>'+referenceList(links,'stock'):'')+pending+'</div>';
- }
- if(!isFinishedFormula(rec))return '';
- return '<div class="reader-detail"><h3>Components and preparations</h3>'+(kind==='Finished formula + extract'?'<p>This source includes its own stock and a finishing instruction, either explicitly printed or cross-referenced. Both stages belong to the same historical recipe.</p>':'')+
-  (links.length?referenceList(links,'stock'):'<p>No separately cataloged stock has been verified. Any extraction or syrup steps printed with the formula remain part of the recipe.</p>')+
-  (used.length?'<h4>Other records referencing this formula or its stock stage</h4>'+referenceList(used,'parent'):'')+
-  pending+'<p><a href="#preparation-index" id="readerPrepIndex">Browse the supporting materials library</a></p></div>';
+ const h=safeHTML,links=componentLinks.filter(x=>x.parent===rec.id),used=componentLinks.filter(x=>x.stock===rec.id);
+ const pending=pendingComponents[rec.id]?'<p><strong>Preparation note:</strong> '+h(pendingComponents[rec.id])+'</p>':'';
+ if(!isSupporting(rec)&&!isFinishedFormula(rec))return '';
+ if(!links.length&&!used.length&&!pending)return '';
+ return '<div class="reader-detail"><h2>Related preparations</h2>'+
+  (links.length?referenceList(links,'stock'):'')+
+  (used.length?'<h3>Recipes and preparations referencing this formula</h3>'+referenceList(used,'parent'):'')+pending+'</div>';
 };

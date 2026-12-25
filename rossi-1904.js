@@ -84,3 +84,55 @@ for(const [id,page,title,en,ingredients] of rossiDry){
  rossiRecord(id,page,title,en,'Preparation','Botanical extract','Supporting preparation',ingredients,'Dry botanical mixture in the rapid preparation section; no individually quantified finished drink.','Source component, not a separate finished amaro or vermouth recipe.');
  componentLink(id,'r620-quick-method','The printed dry mixtures follow this generic preparation method.','Documented method');
 }
+
+// Stock-stage review of the Parma text layer, printed pp. 169–171, 173, 175, 188, 210–211.
+// The finishing table cites pages rather than always selecting a numbered variant.
+const rossiReviewedStocks=[
+ ['r169-aromatico','169','Amaro aromatico','Aromatic bitter stock',
+  ['Galangal: 350','Cloves: 600','Cinnamon: 1250','Orange peel: 350','Cardamom: 400','Ginger: 400','60° alcohol: 15 L'],
+  'Macerate for eight days. Rossi suggests 500 of galangal for a stronger version.'],
+ ['r169-boonekamp','169–170','Amaro Boonékamp','Boonekamp bitter stock',
+  ['White agaric: 250','Centaury leaves: 250','Buckbean: 500','Fennel: 500','Gentian root: 500','Galangal: 500','Elecampane: 250','Wormwood leaves: 1000','Ginger: 1000','Saffron: 125','75° alcohol: 24 L','Spearmint essence: 5 g in 1 L of 95° alcohol'],
+  'Mint essence is added to the prepared tincture. Rossi also mentions adding Hamburg drops extract for a stronger result.'],
+ ['r170-breslavia1','170–171','Amaro di Breslavia I','Breslau bitter stock I',
+  ['Gentian root: 850','Galangal root: 1250','Centaury leaves: 500','Blessed thistle leaves: 500','Buckbean: 450','Quassia wood: 25','60° alcohol: 25 L'],
+  'Botanical stock I. Further numbered variants follow on p. 171.'],
+ ['r173-china1','173','Amaro di China I','Cinchona bitter stock I',
+  ['Cinchona, first quality: 1580','Orange peel: 500','Gentian root: 500','Nutmeg: 75','85° alcohol: 10 L','Spice essence: 12 g in 0.5 L of 95° alcohol'],
+  'Rossi specifies a cold-water soak for the orange peel and removal of the white pith. Additional spice essence is added at the end.'],
+ ['r173-china2','173','Amaro di China II','Cinchona bitter stock II',
+  ['Yellow cinchona: 200','Gentian root: 35','Galangal: 15','Ginger: 10','Mace: 5','90° alcohol: 1½ L','Water: 800 g'],
+  'Rossi calls for digestion. The alcohol quantity needs a scan check before quantitative use.'],
+ ['r175-erbe1','175','Amaro di erbe stomatiche I','Stomachic herbal stock I',
+  ['Wormwood leaves: 1000','Mint: 750','Chamomile: 750','Cinnamon: 400','Star anise: 500','Cloves: 165','Nutmeg: 165','Ginger: 325','70° alcohol: 15 L'],
+  'First numbered stomachic herbal formula. Other variants continue on pp. 176–177.'],
+ ['r188-stettino','188','Amaro di Stettino','Stettin bitter stock',
+  ['Gentian: 1000','Centaury: 1000','Orange peel: 1000','Zedoary: 500','Alkanet: 165','60° alcohol: 20 L'],
+  'Named Stettin botanical preparation. Alkanet and historical materials are recorded for research only.'],
+ ['r210-stomatico1','210','Elixir stomatico I','Stomachic elixir stock I',
+  ['Galangal: 200','Rosemary: 200','Cloves: 125','Nutmeg: 260','Marjoram: 260','Calamus: 400','Cardamom: 200','Cinnamon: 260','Orange peel: 525','Lemon peel: 400','60° alcohol: 20 L'],
+  'First numbered stomachic elixir preparation. The next variant begins on the same page.'],
+ ['r210-stomatico2','210–211','Elixir stomatico II','Stomachic elixir stock II',
+  ['Galangal: 500','Gentian: 500','Cassia: 500','Cloves: 165','Orange peel: 500','Oranges: 1000','Blessed thistle: 1000','Lungwort: 500','Camphor: 10','70° alcohol: 25 L','Sulfuric ether: 50 g'],
+  'Second numbered historical preparation. Camphor and ether make this unsuitable for home reproduction.']
+];
+for(const [id,page,title,en,ingredients,method] of rossiReviewedStocks){
+ rossiRecord(id,page,title,en,'Preparation','Botanical extract','Supporting preparation',ingredients,method,
+  'Named preparation in Rossi’s Preparazioni chapter. Related finishing rows may cite a page without selecting a variant.');
+ researchedFormulas[id].verification='Reviewed against the Parma edition’s page text layer. Printed quantities require visual confirmation before quantitative use.';
+}
+for(const [parent,stocks,reason] of [
+ ['r561-aromatico',['r169-aromatico'],'The finishing table names the aromatic bitter and points to p. 169.'],
+ ['r561-boonekamp',['r169-boonekamp'],'The finishing table points to pp. 169–170 for Boonekamp.'],
+ ['r561-stettino',['r188-stettino'],'The finishing table points to the named Stettin preparation on p. 188.'],
+ ['r561-breslavia',['r170-breslavia1'],'The table cites p. 170. This is variant I; other variants follow and the table does not select one.'],
+ ['r561-erbe',['r175-erbe1'],'The table cites p. 175. This is variant I; the table does not select a numbered variant.'],
+ ['r556-china1',['r173-china1'],'The finishing formula cites p. 173 and names China. Variant I is a matching named preparation; the page also contains other variants.'],
+ ['r556-stomatico',['r210-stomatico1','r210-stomatico2'],'The finish cites p. 210 without a variant number. These are alternatives, not ingredients to combine.'],
+ ['r561-elisir',['r210-stomatico1','r210-stomatico2'],'The finish cites p. 210 without a variant number. These are alternatives, not ingredients to combine.']
+]){
+ for(const stock of stocks)componentLink(parent,stock,reason,stocks.length>1||['r561-breslavia','r561-erbe','r556-china1'].includes(parent)?'Named stock alternative':'Documented component');
+ delete pendingComponents[parent];
+}
+updateRecordClassification('r561-stettino','Kräuterlikör','Amaro','Historical formula','Provisional herbal bitter profile from the named p. 188 stock, led by gentian and centaury with orange and zedoary.');
+updateRecordClassification('r561-boonekamp','Kräuterlikör','Amaro','Historical formula','Provisional herbal bitter profile from the referenced stock, which combines wormwood, bitter roots, ginger and mint.');
